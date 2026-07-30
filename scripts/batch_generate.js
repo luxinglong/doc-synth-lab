@@ -202,20 +202,26 @@ async function captureWithChrome(chrome, url, outputPath, profileDir) {
 
 function buildConfig(random, library, index) {
   const template = pick(random, library.templates);
-  const name = pick(random, library.names);
-  const approver = pick(random, library.names.filter(item => item !== name));
-  const department = pick(random, library.departments);
-  const stampType = pick(random, library.stampTypes);
+  const isEnglish = template.locale === "en";
+  const names = isEnglish ? library.englishNames : library.names;
+  const departments = isEnglish ? library.englishDepartments : library.departments;
+  const stampTypes = isEnglish ? library.englishStampTypes : library.stampTypes;
+  const fontPool = template.fonts || (isEnglish ? library.latinFonts : library.cjkFonts) || library.fonts;
+  const name = pick(random, names);
+  const approver = pick(random, names.filter(item => item !== name));
+  const department = pick(random, departments);
+  const stampType = pick(random, stampTypes);
   const context = { name, approver, department, stampType, amount: money(random) };
   const fontSizeBase = template.docType === "exam" ? [23, 28] : template.docType === "approval" ? [27, 34] : [24, 36];
   const lineBase = template.docType === "exam" ? [145, 175] : template.docType === "approval" ? [150, 178] : [145, 205];
   return {
     id: `${String(index + 1).padStart(4, "0")}_${template.id}`,
     templateId: template.id,
+    locale: template.locale || "zh",
     docType: template.docType,
     paperSize: "a4",
     paperStyle: template.paperStyle || pick(random, library.paperStyles),
-    fontFamily: pick(random, library.fonts),
+    fontFamily: pick(random, fontPool),
     title: fillTemplate(template.title, context),
     date: fillTemplate(template.date, context),
     name: fillTemplate(template.name, context),

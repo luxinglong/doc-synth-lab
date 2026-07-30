@@ -6,10 +6,10 @@ It supports single-document preview/export and batch generation of fixed A4 PNG 
 
 ## Features
 
-- Handwritten notes, diaries, essays, letters, exams, and approval documents
+- Chinese and English handwritten notes, diaries, essays, letters, exams, and approval documents
 - Printed exam questions with handwritten answers
 - Approval forms with handwritten opinions, signatures, and realistic red stamps
-- Multiple handwriting fonts and font weights
+- Multiple CJK and Latin handwriting fonts and font weights
 - Configurable paper tone, paper style, ink color, font size, line height, slant, noise, and handwriting variation
 - Batch synthesis from a JSON layout library
 - Fixed A4 output size: `794 x 1123`

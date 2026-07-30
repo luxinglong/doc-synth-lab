@@ -1,12 +1,17 @@
 {
   "fonts": ["PinruHand", "PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium", "AaFarLove", "AaFarLoveMixed", "AaLoveTalk", "SophisticaSlant", "TrustWisely"],
+  "cjkFonts": ["PinruHand", "PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium", "AaFarLove", "AaFarLoveMixed", "AaLoveTalk"],
+  "latinFonts": ["SophisticaSlant", "TrustWisely", "YozaiHand", "YozaiLight", "YozaiMedium"],
   "paperSizes": ["a4"],
   "paperStyles": ["lined", "grid", "blank"],
   "inkColors": ["#1d2736", "#203f7a", "#344b38", "#5d2d2b", "#111111"],
   "paperTones": ["#fffdf6", "#fffaf0", "#fbf7ea", "#fdfcf7", "#f8fbff"],
   "names": ["小林", "陈立", "王洁", "赵宁", "李明", "张建华", "刘敏", "周然", "沈一诺", "林舒"],
+  "englishNames": ["Emma Reed", "Noah Carter", "Mia Brooks", "Liam Parker", "Ava Morgan", "Ethan Blake", "Sophia Lane", "Oliver Grant", "Grace Miller", "Henry Cole"],
   "departments": ["综合办公室", "行政管理部", "人力资源部", "教学研究组", "采购管理部", "项目办公室"],
+  "englishDepartments": ["Operations Office", "Administrative Services", "Human Resources", "Research Group", "Procurement Office", "Project Office"],
   "stampTypes": ["审批专用章", "业务专用章", "资料确认章", "收文章", "备案章"],
+  "englishStampTypes": ["APPROVED", "BUSINESS SEAL", "REVIEWED", "FILED", "CONFIRMED"],
   "templates": [
     {
       "id": "diary-rain",
@@ -43,6 +48,61 @@
       "date": "夜里九点",
       "name": "{{name}}",
       "body": "你好，未来的我：\n\n写这封信的时候，桌上放着一本还没有写完的作文本。窗外很安静，只有风吹过树叶的声音。\n\n如果你已经变得很忙，希望你还记得今天这个晚上。那时的我没有什么宏大的计划，只是想把一件小事认真做好，把观察到的东西写清楚，把容易忘记的心情留下来。\n\n希望你不要把所有时间都交给匆忙。偶尔慢一点，看看一盆植物怎样朝着光生长，也看看自己有没有好好生活。\n\n祝好。\n{{name}}"
+    },
+    {
+      "id": "english-diary-library",
+      "locale": "en",
+      "docType": "diary",
+      "paperStyle": "lined",
+      "fonts": ["SophisticaSlant", "TrustWisely", "YozaiHand", "YozaiLight"],
+      "title": "Evening Journal",
+      "date": "July 30, 2026",
+      "name": "{{name}}",
+      "body": "It rained for almost an hour this afternoon. When the sky cleared, the window glass was covered with tiny drops, and the street below looked quieter than usual.\n\nI sat at my desk and tried to finish my reading notes. The room smelled faintly of paper, rain, and the mint plant on the windowsill. I measured the tallest stem again and wrote the number carefully in the margin.\n\nSmall things are easier to miss when the day feels busy. Tonight I want to remember the soft light on the wet leaves, the sound of a page turning, and the feeling that ordinary evenings can still become evidence of a life."
+    },
+    {
+      "id": "english-letter-thanks",
+      "locale": "en",
+      "docType": "letter",
+      "paperStyle": "blank",
+      "fonts": ["SophisticaSlant", "TrustWisely", "YozaiHand"],
+      "title": "A Short Thank You",
+      "date": "Friday evening",
+      "name": "{{name}}",
+      "body": "Dear Mr. Harris,\n\nThank you for staying after class yesterday and helping me revise my essay. I had the ideas in my head, but I did not know how to arrange them clearly.\n\nYour advice about using one strong detail in each paragraph helped a lot. I rewrote the second page this morning, and it already feels calmer and easier to read.\n\nI will keep practicing. Sometimes writing still feels slow, but now I know that slow work can still be good work.\n\nSincerely,\n{{name}}"
+    },
+    {
+      "id": "english-class-notes",
+      "locale": "en",
+      "docType": "note",
+      "paperStyle": "lined",
+      "fonts": ["TrustWisely", "SophisticaSlant", "YozaiMedium"],
+      "title": "Science Notes",
+      "date": "Unit 3 / Plant Growth",
+      "name": "Notes by {{name}}",
+      "body": "1. Observation Object\nMint plant on the windowsill. The tallest stem is about twelve centimeters. The leaves near the window are darker and slightly curved.\n\n2. Main Idea\nPlants need light to grow. When one side receives more light, the stem may slowly bend toward that direction.\n\n3. Questions\nWill the plant still bend if the weather stays cloudy for several days? Does watering time change the color of the leaves?\n\n4. Writing Tip\nA good observation note should include time, place, change, and personal thinking."
+    },
+    {
+      "id": "english-exam-reading",
+      "locale": "en",
+      "docType": "exam",
+      "paperStyle": "blank",
+      "fonts": ["TrustWisely", "SophisticaSlant", "YozaiHand"],
+      "title": "English Reading Practice",
+      "date": "Class: Grade 5",
+      "name": "Name: {{name}}",
+      "body": "I. Vocabulary\n1. Write one synonym for quiet.\nA: calm.\n\n2. Use observe in a sentence.\nA: I observe the mint plant every evening and write down the changes.\n\nII. Reading\n3. Why does the writer remember the evening after rain?\nA: The writer notices small details, such as wet leaves, soft light, and the smell of rain.\n\nIII. Writing\n4. Write three sentences about a rainy afternoon.\nA: The rain tapped gently on the window. After it stopped, the sidewalk shone under the streetlights. I opened my notebook and wrote about the smell of wet grass."
+    },
+    {
+      "id": "english-approval-supplies",
+      "locale": "en",
+      "docType": "approval",
+      "paperStyle": "blank",
+      "fonts": ["SophisticaSlant", "TrustWisely", "YozaiHand"],
+      "title": "Office Supplies Approval Form",
+      "date": "Date: July 30, 2026",
+      "name": "Department: {{department}}",
+      "body": "Request: Purchase copy paper, black pens, file folders, and meeting notebooks.\nApplicant: {{name}}\nBudget: USD {{amount}}\nPurpose: Supplies will be used for daily office work, meeting records, document filing, and training handouts.\n\nComment: Inventory has been checked. Current stock is low, and the requested items match the office demand for the next quarter.\n\nApproval: Approved. Please compare prices before purchase and keep the invoice, delivery note, and acceptance record together.\nSignature: {{approver}}\nDate: July 30, 2026\nStamp: {{department}}|{{stampType}}"
     },
     {
       "id": "exam-chinese",

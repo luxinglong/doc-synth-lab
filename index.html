@@ -484,6 +484,10 @@
       text-align: center;
     }
 
+    .approval-content.english-content .approval-table th {
+      width: 150px;
+    }
+
     .approval-opinion {
       min-height: 130px;
       color: var(--ink);
@@ -817,6 +821,7 @@
     const previewName = document.querySelector("#previewName");
     const previewBody = document.querySelector("#previewBody");
     const toast = document.querySelector("#toast");
+    let activeLocale = "zh";
 
     const controls = {
       docType: document.querySelector("#docType"),
@@ -964,6 +969,16 @@
       return value - Math.floor(value);
     }
 
+    function inferLocale(text = "") {
+      const latin = (text.match(/[A-Za-z]/g) || []).length;
+      const cjk = (text.match(/[\u4e00-\u9fff]/g) || []).length;
+      return latin > cjk ? "en" : "zh";
+    }
+
+    function isEnglishActive() {
+      return activeLocale === "en";
+    }
+
     function renderChars(text, baseIndex) {
       return [...text].map((char, index) => {
         if (char === " ") return " ";
@@ -1016,7 +1031,8 @@
         questionOpen = true;
         return `${prefix}<div class="exam-question"><div class="exam-prompt">${escapeHtml(trimmed)}</div>`;
       }).join("");
-      return `<div class="exam-head"><span>${escapeHtml(controls.dateInput.value)}</span><span>${escapeHtml(controls.nameInput.value)}</span><span>得分：________</span></div>${html}${questionOpen ? "</div>" : ""}`;
+      const scoreLabel = isEnglishActive() ? "Score: ________" : "得分：________";
+      return `<div class="exam-head"><span>${escapeHtml(controls.dateInput.value)}</span><span>${escapeHtml(controls.nameInput.value)}</span><span>${scoreLabel}</span></div>${html}${questionOpen ? "</div>" : ""}`;
     }
 
     function parseKeyValueLines(text) {
@@ -1024,17 +1040,17 @@
       text.split("\n").forEach(rawLine => {
         const line = rawLine.trim();
         if (!line) return;
-        const match = line.match(/^([^：:]{2,8})[:：]\s*(.*)$/);
+        const match = line.match(/^([^：:]{2,18})[:：]\s*(.*)$/);
         if (!match) {
           data.fields.push(["说明", line]);
           return;
         }
         const key = match[1];
         const value = match[2];
-        if (key.includes("意见")) data.opinions.push([key, value]);
-        else if (key.includes("签名")) data.signature = value;
-        else if (key.includes("日期")) data.date = value;
-        else if (key.includes("印章")) data.stamp = value;
+        if (key.includes("意见") || /opinion|comment|approval/i.test(key)) data.opinions.push([key, value]);
+        else if (key.includes("签名") || /signature|signed/i.test(key)) data.signature = value;
+        else if (key.includes("日期") || /^date$/i.test(key)) data.date = value;
+        else if (key.includes("印章") || /stamp|seal/i.test(key)) data.stamp = value;
         else data.fields.push([key, value]);
       });
       return data;
@@ -1070,17 +1086,17 @@
       return `
         <table class="approval-table">
           <tbody>
-            <tr><th>申请日期</th><td>${escapeHtml(controls.dateInput.value.replace(/^申请日期[:：]\s*/, ""))}</td></tr>
-            <tr><th>申请部门</th><td>${escapeHtml(controls.nameInput.value.replace(/^申请部门[:：]\s*/, ""))}</td></tr>
+            <tr><th>${isEnglishActive() ? "Date" : "申请日期"}</th><td>${escapeHtml(controls.dateInput.value.replace(/^(申请日期|Date)[:：]\s*/i, ""))}</td></tr>
+            <tr><th>${isEnglishActive() ? "Department" : "申请部门"}</th><td>${escapeHtml(controls.nameInput.value.replace(/^(申请部门|Department)[:：]\s*/i, ""))}</td></tr>
             ${fieldRows}
             ${opinionRows}
             <tr>
-              <th>审批签署</th>
+              <th>${isEnglishActive() ? "Signoff" : "审批签署"}</th>
               <td>
                 <div class="approval-sign-area">
-                  <div>审批人：</div>
+                  <div>${isEnglishActive() ? "Approver:" : "审批人："}</div>
                   <span class="signature">${renderChars(data.signature || "张建华", 505)}</span>
-                  <div>日期：${escapeHtml(data.date || "2026年7月30日")}</div>
+                  <div>${isEnglishActive() ? "Date:" : "日期："}${escapeHtml(data.date || (isEnglishActive() ? "July 30, 2026" : "2026年7月30日"))}</div>
                   ${renderStampMarkup(data.stamp)}
                 </div>
               </td>
@@ -1120,6 +1136,7 @@
       previewDate.parentElement.style.display = (controls.docType.value === "exam" || controls.docType.value === "approval") ? "none" : "flex";
       previewBody.classList.toggle("exam-content", controls.docType.value === "exam");
       previewBody.classList.toggle("approval-content", controls.docType.value === "approval");
+      previewBody.classList.toggle("english-content", isEnglishActive());
       previewBody.innerHTML = controls.docType.value === "exam"
         ? renderExamText(controls.bodyInput.value)
         : controls.docType.value === "approval"
@@ -1183,6 +1200,7 @@
         controls.fontSize.value = 30;
         controls.lineHeight.value = 170;
       }
+      activeLocale = "zh";
       syncPreview();
     }
 
@@ -1213,11 +1231,13 @@
         controls.fontSize.value = 30;
         controls.lineHeight.value = 170;
       }
+      activeLocale = "zh";
       syncPreview();
       showToast("已生成更长正文");
     }
 
     function applyExternalConfig(config = {}) {
+      activeLocale = config.locale || inferLocale(`${config.title || ""}\n${config.body || ""}`);
       const values = {
         docType: config.docType,
         paperSize: config.paperSize,
@@ -1429,7 +1449,7 @@
       y += 14;
       drawWrappedPrint(ctx, controls.dateInput.value, marginX, y, 210, 24, `400 16px "Microsoft YaHei", Arial, sans-serif`, printColor);
       drawWrappedPrint(ctx, controls.nameInput.value, marginX + 250, y, 190, 24, `400 16px "Microsoft YaHei", Arial, sans-serif`, printColor);
-      drawWrappedPrint(ctx, "得分：________", width - marginX - 150, y, 150, 24, `400 16px "Microsoft YaHei", Arial, sans-serif`, printColor);
+      drawWrappedPrint(ctx, isEnglishActive() ? "Score: ________" : "得分：________", width - marginX - 150, y, 150, 24, `400 16px "Microsoft YaHei", Arial, sans-serif`, printColor);
       y += 40;
 
       const printSize = Math.max(13, Math.round(20 * contentFitScale));
@@ -1539,7 +1559,7 @@
       const marginX = 74;
       const tableX = marginX;
       const tableW = width - marginX * 2;
-      const labelW = 122;
+      const labelW = isEnglishActive() ? 150 : 122;
       const printColor = "#151b23";
       let y = 66;
 
@@ -1578,8 +1598,8 @@
       ctx.strokeRect(tableX, y, tableW, 1);
       ctx.restore();
 
-      drawRow("申请日期", controls.dateInput.value.replace(/^申请日期[:：]\s*/, ""));
-      drawRow("申请部门", controls.nameInput.value.replace(/^申请部门[:：]\s*/, ""));
+      drawRow(isEnglishActive() ? "Date" : "申请日期", controls.dateInput.value.replace(/^(申请日期|Date)[:：]\s*/i, ""));
+      drawRow(isEnglishActive() ? "Department" : "申请部门", controls.nameInput.value.replace(/^(申请部门|Department)[:：]\s*/i, ""));
       data.fields.forEach(([key, value]) => drawRow(key, value, key.includes("说明") ? 86 : 58));
       data.opinions.forEach(([key, value], index) => drawRow(key, value, 134, true, index * 53 + 13));
 
@@ -1599,10 +1619,10 @@
       const signLabelSize = Math.max(13, Math.round(18 * contentFitScale));
       const signTextSize = Math.max(13, Math.round(19 * contentFitScale));
       const signHandSize = Math.max(18, Math.round(fontSize * 1.16 * contentFitScale));
-      drawWrappedPrint(ctx, "审批签署", tableX + 18, y + signHeight * .42, labelW - 36, Math.max(18, 24 * contentFitScale), `700 ${signLabelSize}px "SimSun", "Microsoft YaHei", serif`, printColor);
-      drawWrappedPrint(ctx, "审批人：", tableX + labelW + 18, y + signHeight * .14, 100, Math.max(19, 26 * contentFitScale), `400 ${signTextSize}px "SimSun", "Microsoft YaHei", serif`, printColor);
+      drawWrappedPrint(ctx, isEnglishActive() ? "Signoff" : "审批签署", tableX + 18, y + signHeight * .42, labelW - 36, Math.max(18, 24 * contentFitScale), `700 ${signLabelSize}px "SimSun", "Microsoft YaHei", serif`, printColor);
+      drawWrappedPrint(ctx, isEnglishActive() ? "Approver:" : "审批人：", tableX + labelW + 18, y + signHeight * .14, 100, Math.max(19, 26 * contentFitScale), `400 ${signTextSize}px "SimSun", "Microsoft YaHei", serif`, printColor);
       drawWrappedHand(ctx, data.signature || "张建华", tableX + labelW + 102, y + signHeight * .36, 220, signHandSize, signHandSize * 1.12, fontFamily, selectedFont, ink, slant - 4, variation, 305);
-      drawWrappedPrint(ctx, `日期：${data.date || "2026年7月30日"}`, tableX + labelW + 18, y + signHeight * .64, 250, Math.max(19, 28 * contentFitScale), `400 ${signTextSize}px "SimSun", "Microsoft YaHei", serif`, printColor);
+      drawWrappedPrint(ctx, `${isEnglishActive() ? "Date: " : "日期："}${data.date || (isEnglishActive() ? "July 30, 2026" : "2026年7月30日")}`, tableX + labelW + 18, y + signHeight * .64, 250, Math.max(19, 28 * contentFitScale), `400 ${signTextSize}px "SimSun", "Microsoft YaHei", serif`, printColor);
       drawStamp(ctx, data.stamp || "综合办公室", width - marginX - 105, y + signHeight * .54, Math.max(44, 66 * contentFitScale));
     }
 
