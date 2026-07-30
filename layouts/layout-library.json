@@ -1,6 +1,6 @@
 {
-  "fonts": ["PinruHand", "PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium", "AaFarLove", "AaFarLoveMixed", "AaLoveTalk", "SophisticaSlant", "TrustWisely"],
-  "cjkFonts": ["PinruHand", "PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium", "AaFarLove", "AaFarLoveMixed", "AaLoveTalk"],
+  "fonts": ["PinruHand", "PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium", "SophisticaSlant", "TrustWisely"],
+  "cjkFonts": ["PinruHand", "PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium"],
   "latinFonts": ["SophisticaSlant", "TrustWisely", "YozaiHand", "YozaiLight", "YozaiMedium"],
   "paperSizes": ["a4"],
   "paperStyles": ["lined", "grid", "blank"],

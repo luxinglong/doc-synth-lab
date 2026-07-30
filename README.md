@@ -10,6 +10,7 @@ It supports single-document preview/export and batch generation of fixed A4 PNG 
 - Printed exam questions with handwritten answers
 - Approval forms with handwritten opinions, signatures, and realistic red stamps
 - Multiple CJK and Latin handwriting fonts and font weights
+- The bundled `Aa...` font files are retained as raw assets, but excluded from the active generation pools because their rendered style is not suitable for handwriting samples
 - Configurable paper tone, paper style, ink color, font size, line height, slant, noise, and handwriting variation
 - Batch synthesis from a JSON layout library
 - Fixed A4 output size: `794 x 1123`
