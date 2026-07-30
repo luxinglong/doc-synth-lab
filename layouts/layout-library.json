@@ -1,5 +1,5 @@
 {
-  "fonts": ["PinruHand", "YozaiHand", "YozaiLight", "YozaiMedium"],
+  "fonts": ["PinruHand", "PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium", "AaFarLove", "AaFarLoveMixed", "AaLoveTalk", "SophisticaSlant", "TrustWisely"],
   "paperSizes": ["a4"],
   "paperStyles": ["lined", "grid", "blank"],
   "inkColors": ["#1d2736", "#203f7a", "#344b38", "#5d2d2b", "#111111"],

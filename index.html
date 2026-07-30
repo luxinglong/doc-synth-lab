@@ -13,6 +13,42 @@
     }
 
     @font-face {
+      font-family: "PinruHandTrad";
+      src: url("./fonts/%E5%93%81%E5%A6%82%E6%89%8B%E5%AF%AB%E9%AB%94.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "AaFarLove";
+      src: url("./fonts/Aa%E5%8D%91%E5%BE%AE%E7%9A%84%E6%88%91%E5%96%9C%E6%AD%A1%E9%81%99%E9%81%A0%E7%9A%84%E4%BD%A0.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "AaFarLoveMixed";
+      src: url("./fonts/Aa%E5%8D%91%E5%BE%AE%E7%9A%84%E6%88%91%E5%96%9C%E6%AD%A1%E9%81%99%E9%81%A0%E7%9A%84%E4%BD%A0%EF%BC%88%E7%B0%A1%E7%B9%81%EF%BC%89.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "AaLoveTalk";
+      src: url("./fonts/Aa%E6%83%85%E8%A9%B1%E5%8F%AA%E8%AA%AA%E7%B5%A6%E4%BD%A0%E8%81%BD%20(%E9%9D%9E%E5%95%86%E6%A5%AD%E4%BD%BF%E7%94%A8).ttf") format("truetype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "SophisticaSlant";
+      src: url("./fonts/Sophistica%20Slant%204.otf") format("opentype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "TrustWisely";
+      src: url("./fonts/Trust%20Wisely%20Alt%201.otf") format("opentype");
+      font-display: swap;
+    }
+
+    @font-face {
       font-family: "YozaiHand";
       src: url("./fonts/Yozai-Regular.ttf") format("truetype");
       font-weight: 400;
@@ -655,9 +691,15 @@
           <label for="fontFamily">手写字体</label>
           <select id="fontFamily">
             <option value="PinruHand">品如手写体</option>
+            <option value="PinruHandTrad">品如手寫體</option>
             <option value="YozaiHand">Yozai 混合字重</option>
             <option value="YozaiLight">Yozai Light</option>
             <option value="YozaiMedium">Yozai Medium</option>
+            <option value="AaFarLove">Aa 遙遠的你</option>
+            <option value="AaFarLoveMixed">Aa 遙遠的你 簡繁</option>
+            <option value="AaLoveTalk">Aa 情話</option>
+            <option value="SophisticaSlant">Sophistica Slant</option>
+            <option value="TrustWisely">Trust Wisely</option>
           </select>
         </div>
         <div class="field">
@@ -796,9 +838,15 @@
 
     const fonts = {
       PinruHand: { family: "PinruHand", weight: 400, label: "品如手写体" },
+      PinruHandTrad: { family: "PinruHandTrad", weight: 400, label: "品如手寫體" },
       YozaiHand: { family: "YozaiHand", weight: 400, label: "Yozai 混合字重" },
       YozaiLight: { family: "YozaiHand", weight: 300, label: "Yozai Light" },
-      YozaiMedium: { family: "YozaiHand", weight: 600, label: "Yozai Medium" }
+      YozaiMedium: { family: "YozaiHand", weight: 600, label: "Yozai Medium" },
+      AaFarLove: { family: "AaFarLove", weight: 400, label: "Aa 遙遠的你" },
+      AaFarLoveMixed: { family: "AaFarLoveMixed", weight: 400, label: "Aa 遙遠的你 簡繁" },
+      AaLoveTalk: { family: "AaLoveTalk", weight: 400, label: "Aa 情話" },
+      SophisticaSlant: { family: "SophisticaSlant", weight: 400, label: "Sophistica Slant" },
+      TrustWisely: { family: "TrustWisely", weight: 400, label: "Trust Wisely" }
     };
 
     const presets = {
