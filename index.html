@@ -893,6 +893,91 @@
       }
     };
 
+    const localizedPresets = {
+      "zh-CN": presets,
+      "zh-TW": {
+        note: {
+          title: "課堂筆記",
+          date: "國語 / 第三單元",
+          name: "整理人：小林",
+          body: "一、重點詞語\n清澈、舒展、觀察、記錄、忽然、連續、潮溼、輕微。\n\n二、課文理解\n作者先寫看到的景物，再寫自己的感受。寫觀察筆記時，要把時間、地點、變化和心情寫清楚。老師提醒我們，不能只寫「很好看」，要把顏色、聲音、氣味和動作放進句子裡。\n\n三、例句摘抄\n雨停以後，葉片上掛著細小的水珠，像一排還沒有落下來的標點。風一吹，水珠輕輕晃動，葉子也跟著發亮。\n\n四、我的問題\n為什麼雨後的葉子看起來更亮？是不是因為水珠會反射光線？下節科學課可以查一查光線、水和葉片表面的關係。"
+        },
+        diary: {
+          title: "觀察日記",
+          date: "2026年7月30日",
+          name: "小林",
+          body: "今天傍晚下過一陣雨，窗臺上的葉子像剛洗過一樣亮。我把作業本攤在桌上，先整理科學課的觀察記錄，再慢慢補上自己的感受。\n\n雨停以後，樓下的小路只剩幾處淺淺的水印。風從窗縫裡吹進來，帶著泥土和青草的味道。我忽然覺得，平常看起來很普通的傍晚，也有很多值得記下來的細節。\n\n我拿尺子量了量那盆薄荷，最高的一枝大約十二公分，比前天高了一點。靠近窗戶的兩片葉子顏色更深，邊緣有一點捲，摸起來卻很精神。\n\n明天我要繼續觀察那盆薄荷，看看新長出的兩片葉子會不會變得更大，也想記錄它朝向陽光的變化。"
+        },
+        essay: {
+          title: "一次難忘的傍晚",
+          date: "五年級二班",
+          name: "小林",
+          body: "傍晚，雨剛剛停，天空還留著一層淡淡的灰色。我推開窗戶，發現社區裡的樹像換了一件新衣服，葉片上掛著細小的水珠。\n\n樓下的路燈一盞一盞亮起來，光落在水窪裡，像被揉碎的星星。幾個放學回家的同學從樓下經過，他們把書包舉在頭頂，笑聲穿過潮溼的空氣，一直飄到我的窗前。\n\n我坐在桌前寫作文，耳邊還能聽見屋簷滴水的聲音。那些聲音一下一下，很輕，卻讓我覺得屋子裡安靜得剛剛好。\n\n原來難忘的事情不一定很大。有時候，只要認真看一看，普通的一天也會留下清楚的紋路。"
+        },
+        letter: {
+          title: "給未來的自己",
+          date: "夜裡九點",
+          name: "現在的我",
+          body: "你好，未來的我：\n\n今天我把很多小事都記了下來。也許過一段時間再看，會覺得這些句子有點幼稚，但它們確實是我現在認真生活的證據。\n\n我不知道你那時候會不會還喜歡寫字。也許你已經習慣用電腦記錄事情；也許你還是會在某個晚上翻出一本舊本子，慢慢寫下今天遇見了誰，為什麼忽然有點開心。\n\n希望你仍然願意觀察天氣、植物和人的表情，也願意慢慢把想法寫清楚。\n\n祝好。\n現在的我"
+        },
+        exam: {
+          title: "五年級國語隨堂練習",
+          date: "班級：五年級二班",
+          name: "姓名：小林",
+          body: "一、積累與運用\n1. 請解釋「觀察」的意思。\n答：仔細地看，並記錄看到的變化和感受。\n\n2. 給下面的句子補充合適的描寫：雨後的葉子（    ），空氣裡有（    ）的味道。\n答：雨後的葉子亮得像剛洗過一樣，空氣裡有泥土和青草的味道。\n\n二、閱讀理解\n3. 「水珠掛在葉尖，像一顆還沒有落下來的標點。」這句話用了什麼修辭？\n答：用了比喻，把水珠比作標點，讓畫面更具體。\n\n三、表達練習\n4. 請用三句話寫一段雨後的校園。\n答：雨停以後，操場邊的樹葉在陽光下發亮。跑道上還有幾處淺淺的水印。同學們慢慢走過，空氣裡有青草的味道。"
+        },
+        approval: {
+          title: "辦公用品採購審批單",
+          date: "申請日期：2026年7月30日",
+          name: "申請部門：綜合辦公室",
+          body: "申請事項：採購影印紙、簽字筆、檔案盒及會議記錄本等辦公用品。\n申請人：李明\n預算金額：新臺幣 3,860 元\n用途說明：用於季度日常辦公、會議記錄、資料歸檔及部門培訓材料列印。\n\n部門意見：經核對庫存，現有影印紙和檔案盒數量不足，採購清單與近期辦公需求基本一致，建議按預算執行。\n\n審批意見：同意採購。請依公司採購流程比價後執行，注意控制總金額，發票和驗收單一併歸檔。\n簽名：張建華\n日期：2026年7月30日\n印章：綜合辦公室|審批專用章"
+        }
+      },
+      en: {
+        note: {
+          title: "Science Notes",
+          date: "Unit 3 / Plant Growth",
+          name: "Notes by Emma",
+          body: "1. Observation Object\nMint plant on the windowsill. The tallest stem is about twelve centimeters. The leaves near the window are darker and slightly curved.\n\n2. Main Idea\nPlants need light to grow. When one side receives more light, the stem may slowly bend toward that direction.\n\n3. Questions\nWill the plant still bend if the weather stays cloudy for several days? Does watering time change the color of the leaves?\n\n4. Writing Tip\nA good observation note should include time, place, change, and personal thinking."
+        },
+        diary: {
+          title: "Evening Journal",
+          date: "July 30, 2026",
+          name: "Emma Reed",
+          body: "It rained for almost an hour this afternoon. When the sky cleared, the window glass was covered with tiny drops, and the street below looked quieter than usual.\n\nI sat at my desk and tried to finish my reading notes. The room smelled faintly of paper, rain, and the mint plant on the windowsill. I measured the tallest stem again and wrote the number carefully in the margin.\n\nSmall things are easier to miss when the day feels busy. Tonight I want to remember the soft light on the wet leaves, the sound of a page turning, and the feeling that ordinary evenings can still become evidence of a life."
+        },
+        essay: {
+          title: "A Rainy Evening",
+          date: "Grade 5 / Class 2",
+          name: "Emma Reed",
+          body: "The rain stopped just before evening. A pale gray light stayed in the sky, and the trees outside my window looked newly washed.\n\nStreetlights came on one by one. Their reflections stretched across the puddles like small broken stars. A few students hurried home with their bags over their heads, laughing as they crossed the wet pavement.\n\nI sat at my desk and tried to finish my essay. The quiet sound of water falling from the roof made the room feel calm. I realized that memorable moments do not always have to be loud or dramatic. Sometimes they hide inside an ordinary evening.\n\nWhen I finished the last paragraph, the sky was already dark, but the rain-washed light still stayed in my mind."
+        },
+        letter: {
+          title: "A Short Thank You",
+          date: "Friday evening",
+          name: "Emma Reed",
+          body: "Dear Mr. Harris,\n\nThank you for staying after class yesterday and helping me revise my essay. I had the ideas in my head, but I did not know how to arrange them clearly.\n\nYour advice about using one strong detail in each paragraph helped a lot. I rewrote the second page this morning, and it already feels calmer and easier to read.\n\nI will keep practicing. Sometimes writing still feels slow, but now I know that slow work can still be good work.\n\nSincerely,\nEmma"
+        },
+        exam: {
+          title: "English Reading Practice",
+          date: "Class: Grade 5",
+          name: "Name: Emma Reed",
+          body: "I. Vocabulary\n1. Write one synonym for quiet.\nA: calm.\n\n2. Use observe in a sentence.\nA: I observe the mint plant every evening and write down the changes.\n\nII. Reading\n3. Why does the writer remember the evening after rain?\nA: The writer notices small details, such as wet leaves, soft light, and the smell of rain.\n\nIII. Writing\n4. Write three sentences about a rainy afternoon.\nA: The rain tapped gently on the window. After it stopped, the sidewalk shone under the streetlights. I opened my notebook and wrote about the smell of wet grass."
+        },
+        approval: {
+          title: "Office Supplies Approval Form",
+          date: "Date: July 30, 2026",
+          name: "Department: Operations Office",
+          body: "Request: Purchase copy paper, black pens, file folders, and meeting notebooks.\nApplicant: Emma Reed\nBudget: USD 3,860\nPurpose: Supplies will be used for daily office work, meeting records, document filing, and training handouts.\n\nComment: Inventory has been checked. Current stock is low, and the requested items match the office demand for the next quarter.\n\nApproval: Approved. Please compare prices before purchase and keep the invoice, delivery note, and acceptance record together.\nSignature: Noah Carter\nDate: July 30, 2026\nStamp: Operations Office|APPROVED"
+        }
+      }
+    };
+
+    function getPreset(type = controls.docType.value) {
+      const locale = normalizeLocale(controls.language.value || activeLocale);
+      return (localizedPresets[locale] && localizedPresets[locale][type]) || presets[type];
+    }
+
     const sizes = {
       a4: [794, 1123],
       notebook: [720, 1040],
@@ -945,8 +1030,63 @@
       ]
     };
 
+    const localizedLongTextParts = {
+      "zh-TW": {
+        diary: [
+          "早上醒來的時候，窗簾邊上有一條很細的光。我本來想再睡一會兒，可是想到昨天沒有寫完的觀察記錄，還是把本子從書包裡拿了出來。",
+          "上午的天氣有點悶，薄荷葉子的顏色卻比昨天更深。靠近窗戶的一枝明顯向外彎，好像真的在尋找陽光。",
+          "中午吃飯時，我把這個發現告訴媽媽。她說很多植物都會朝著光長，這叫向光性。我把這個詞寫在本子邊上，提醒自己明天查資料。",
+          "下午寫作業的時候，我總是忍不住看窗臺。葉子沒有立刻動起來，可是我知道變化本來就不是一下子發生的。",
+          "晚上風變涼了，窗外傳來樓下孩子追逐的聲音。我把今天的記錄重新讀了一遍，發現它已經不只是幾句觀察，而像一段很小的生活。"
+        ],
+        note: [
+          "一、觀察對象\n窗臺上的薄荷。高度約十二公分，葉片呈橢圓形，邊緣有細小鋸齒，靠近窗戶的一側顏色更深。",
+          "二、觀察時間\n上午八點、下午四點、晚上八點各記錄一次。上午葉面較乾，下午澆水後葉片舒展，晚上頂端略向窗外傾斜。",
+          "三、可能原因\n植物生長需要光。靠近窗戶的一側光線更強，所以枝條可能會慢慢朝那個方向彎曲。",
+          "四、寫作提示\n觀察記錄不能只寫結論，要寫清楚變化過程。比如「葉子長大了」不夠具體，可以改成「新葉從米粒大小長到指甲蓋大小」。"
+        ],
+        exam: [
+          "一、基礎知識\n1. 請寫出「觀察」的意思。\n答：仔細地看，並記錄看到的變化和感受。\n\n2. 把句子寫具體：風吹進教室。\n答：帶著雨後涼意的風從半開的窗戶吹進教室，輕輕翻動了桌角的作文本。",
+          "二、閱讀理解\n3. 「普通的一天也會留下清楚的紋路」中，「紋路」指什麼？\n答：這裡的「紋路」不是實際線條，而是一天裡值得記住的細節和感受。",
+          "三、習作片段\n4. 圍繞「雨後的操場」寫一段話。\n答：雨後的操場像被清水擦過一樣乾淨，紅色跑道亮亮的。樹葉上的水珠輕輕落下，發出很細的聲音。"
+        ],
+        approval: [
+          "申請事項：組織部門業務培訓並採購配套資料。\n申請人：王潔\n預算金額：新臺幣 6,200 元\n用途說明：用於講義印刷、會場物料、簽到用品及培訓證書製作。\n\n部門意見：本次培訓已列入季度工作計畫，參訓人員範圍明確，費用測算基本合理，建議按流程辦理。\n\n審批意見：同意。請培訓結束後提交簽到表、費用明細和執行照片，相關票據按財務要求黏貼報銷。\n簽名：陳立\n日期：2026年7月30日\n印章：人力資源部|審批專用章"
+        ]
+      },
+      en: {
+        diary: [
+          "This morning a narrow line of light rested beside the curtain. I wanted to sleep longer, but I remembered the unfinished observation notes and opened my notebook.",
+          "The mint leaves looked darker than yesterday. One stem near the window leaned outward, as if it were quietly searching for light.",
+          "At lunch I told my mother about the change. She said many plants grow toward light. I wrote phototropism in the margin and underlined it twice.",
+          "While doing homework, I kept glancing at the windowsill. The leaves did not move at once, but slow changes are still changes.",
+          "Tonight I reread the notes and realized they were more than a few measurements. They had become a small record of an ordinary day."
+        ],
+        note: [
+          "1. Observation Object\nMint plant on the windowsill. The tallest stem is about twelve centimeters, and the leaves near the window are darker.",
+          "2. Observation Time\nRecord once in the morning, once in the afternoon, and once at night. Compare leaf color, height, and direction.",
+          "3. Possible Reason\nPlants need light. If one side receives more light, the stem may slowly bend toward that side.",
+          "4. Writing Tip\nDo not write only the result. Include time, place, change, and personal thinking."
+        ],
+        exam: [
+          "I. Vocabulary\n1. Write one synonym for quiet.\nA: calm.\n\n2. Use observe in a sentence.\nA: I observe the mint plant every evening and write down the changes.",
+          "II. Reading\n3. Why does the writer remember the evening after rain?\nA: The writer notices small details, such as wet leaves, soft light, and the smell of rain.",
+          "III. Writing\n4. Write three sentences about a rainy afternoon.\nA: The rain tapped gently on the window. The sidewalk shone under the streetlights. I opened my notebook and wrote about wet grass."
+        ],
+        approval: [
+          "Request: Organize a department training session and purchase supporting materials.\nApplicant: Mia Brooks\nBudget: USD 6,200\nPurpose: Materials will be used for handouts, sign-in sheets, room supplies, and training certificates.\n\nComment: The training is included in the quarterly work plan. The participant list is clear, and the estimated cost is reasonable.\n\nApproval: Approved. Please submit the sign-in sheet, expense details, and execution photos after the training.\nSignature: Liam Parker\nDate: July 30, 2026\nStamp: Human Resources|APPROVED"
+        ]
+      }
+    };
+
+    function getLongTextParts(type = controls.docType.value) {
+      const locale = normalizeLocale(controls.language.value || activeLocale);
+      const localeParts = localizedLongTextParts[locale] && localizedLongTextParts[locale][type];
+      return localeParts || longTextParts[type] || longTextParts.diary;
+    }
+
     function makeLongText(type = controls.docType.value) {
-      const parts = longTextParts[type] || longTextParts.diary;
+      const parts = getLongTextParts(type);
       const repeat = 2;
       const selected = [];
       for (let i = 0; i < repeat; i++) {
@@ -954,7 +1094,7 @@
           if (i === 0 || seeded(index, i + 70) > .28) selected.push(part);
         });
       }
-      return selected.join("\n\n");
+      return selected.length ? selected.join("\n\n") : getPreset(type).body;
     }
 
     function escapeHtml(text) {
@@ -1178,7 +1318,7 @@
     }
 
     function usePreset(type) {
-      const preset = presets[type];
+      const preset = getPreset(type);
       controls.titleInput.value = preset.title;
       controls.dateInput.value = preset.date;
       controls.nameInput.value = preset.name;
@@ -1210,7 +1350,7 @@
 
     function generateLongDocument() {
       const type = controls.docType.value;
-      const preset = presets[type];
+      const preset = getPreset(type);
       controls.titleInput.value = preset.title;
       controls.dateInput.value = preset.date;
       controls.nameInput.value = preset.name;
@@ -1728,7 +1868,7 @@
     controls.language.addEventListener("change", () => {
       activeLocale = normalizeLocale(controls.language.value);
       populateFontOptions();
-      syncPreview();
+      usePreset(controls.docType.value);
     });
 
     document.querySelector("#inkSwatches").addEventListener("click", event => {
@@ -1761,7 +1901,6 @@
 
     controls.language.value = activeLocale = "zh-CN";
     populateFontOptions();
-    controls.bodyInput.value = presets.diary.body;
     const urlConfig = readBatchConfigFromUrl();
     if (urlConfig) {
       applyExternalConfig({ ...urlConfig, batchMode: true });
@@ -1770,7 +1909,7 @@
         window.__batchReady = true;
       });
     } else {
-      syncPreview();
+      usePreset(controls.docType.value);
     }
   </script>
 </body>
