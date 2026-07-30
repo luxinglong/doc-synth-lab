@@ -1,5 +1,7 @@
 {
   "fonts": ["PinruHand", "PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium", "SophisticaSlant", "TrustWisely"],
+  "simplifiedFonts": ["PinruHand", "YozaiHand", "YozaiLight", "YozaiMedium"],
+  "traditionalFonts": ["PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium"],
   "cjkFonts": ["PinruHand", "PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium"],
   "latinFonts": ["SophisticaSlant", "TrustWisely", "YozaiHand", "YozaiLight", "YozaiMedium"],
   "paperSizes": ["a4"],
@@ -7,10 +9,13 @@
   "inkColors": ["#1d2736", "#203f7a", "#344b38", "#5d2d2b", "#111111"],
   "paperTones": ["#fffdf6", "#fffaf0", "#fbf7ea", "#fdfcf7", "#f8fbff"],
   "names": ["小林", "陈立", "王洁", "赵宁", "李明", "张建华", "刘敏", "周然", "沈一诺", "林舒"],
+  "traditionalNames": ["小林", "陳立", "王潔", "趙寧", "李明", "張建華", "劉敏", "周然", "沈一諾", "林舒"],
   "englishNames": ["Emma Reed", "Noah Carter", "Mia Brooks", "Liam Parker", "Ava Morgan", "Ethan Blake", "Sophia Lane", "Oliver Grant", "Grace Miller", "Henry Cole"],
   "departments": ["综合办公室", "行政管理部", "人力资源部", "教学研究组", "采购管理部", "项目办公室"],
+  "traditionalDepartments": ["綜合辦公室", "行政管理部", "人力資源部", "教學研究組", "採購管理部", "專案辦公室"],
   "englishDepartments": ["Operations Office", "Administrative Services", "Human Resources", "Research Group", "Procurement Office", "Project Office"],
   "stampTypes": ["审批专用章", "业务专用章", "资料确认章", "收文章", "备案章"],
+  "traditionalStampTypes": ["審批專用章", "業務專用章", "資料確認章", "收文章", "備案章"],
   "englishStampTypes": ["APPROVED", "BUSINESS SEAL", "REVIEWED", "FILED", "CONFIRMED"],
   "templates": [
     {
@@ -48,6 +53,28 @@
       "date": "夜里九点",
       "name": "{{name}}",
       "body": "你好，未来的我：\n\n写这封信的时候，桌上放着一本还没有写完的作文本。窗外很安静，只有风吹过树叶的声音。\n\n如果你已经变得很忙，希望你还记得今天这个晚上。那时的我没有什么宏大的计划，只是想把一件小事认真做好，把观察到的东西写清楚，把容易忘记的心情留下来。\n\n希望你不要把所有时间都交给匆忙。偶尔慢一点，看看一盆植物怎样朝着光生长，也看看自己有没有好好生活。\n\n祝好。\n{{name}}"
+    },
+    {
+      "id": "traditional-diary-evening",
+      "locale": "zh-TW",
+      "docType": "diary",
+      "paperStyle": "lined",
+      "fonts": ["PinruHandTrad", "YozaiHand", "YozaiLight"],
+      "title": "觀察日記",
+      "date": "2026年7月30日",
+      "name": "{{name}}",
+      "body": "今天傍晚下過一陣雨，窗臺上的葉子像剛洗過一樣亮。我把作業本攤在桌上，先整理科學課的觀察記錄，再慢慢補上自己的感受。\n\n雨停以後，樓下的小路只剩幾處淺淺的水印。風從窗縫裡吹進來，帶著泥土和青草的味道。我忽然覺得，平常看起來很普通的傍晚，也有很多值得記下來的細節。\n\n明天我想繼續觀察那盆薄荷，看看新長出的兩片葉子會不會變得更大，也想記錄它朝向陽光的變化。"
+    },
+    {
+      "id": "traditional-approval-office",
+      "locale": "zh-TW",
+      "docType": "approval",
+      "paperStyle": "blank",
+      "fonts": ["PinruHandTrad", "YozaiHand", "YozaiMedium"],
+      "title": "辦公用品採購審批單",
+      "date": "申請日期：2026年7月30日",
+      "name": "申請部門：{{department}}",
+      "body": "申請事項：採購影印紙、簽字筆、檔案盒及會議記錄本等辦公用品。\n申請人：{{name}}\n預算金額：新臺幣 {{amount}} 元\n用途說明：用於季度日常辦公、會議記錄、資料歸檔及部門培訓材料列印。\n\n部門意見：經核對庫存，現有影印紙和檔案盒數量不足，採購清單與近期辦公需求基本一致，建議按預算執行。\n\n審批意見：同意採購。請依公司採購流程比價後執行，注意控制總金額，發票和驗收單一併歸檔。\n簽名：{{approver}}\n日期：2026年7月30日\n印章：{{department}}|審批專用章"
     },
     {
       "id": "english-diary-library",

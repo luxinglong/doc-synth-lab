@@ -45,6 +45,12 @@ function fillTemplate(text, context) {
   return String(text).replace(/\{\{(\w+)\}\}/g, (_, key) => context[key] ?? "");
 }
 
+function normalizeLocale(locale) {
+  if (locale === "en" || locale === "en-US" || locale === "english") return "en";
+  if (locale === "zh-TW" || locale === "zh-Hant" || locale === "tw") return "zh-TW";
+  return "zh-CN";
+}
+
 function findChrome(explicit) {
   const candidates = [
     explicit,
@@ -202,11 +208,12 @@ async function captureWithChrome(chrome, url, outputPath, profileDir) {
 
 function buildConfig(random, library, index) {
   const template = pick(random, library.templates);
-  const isEnglish = template.locale === "en";
-  const names = isEnglish ? library.englishNames : library.names;
-  const departments = isEnglish ? library.englishDepartments : library.departments;
-  const stampTypes = isEnglish ? library.englishStampTypes : library.stampTypes;
-  const fontPool = template.fonts || (isEnglish ? library.latinFonts : library.cjkFonts) || library.fonts;
+  const locale = normalizeLocale(template.locale);
+  const names = locale === "en" ? library.englishNames : locale === "zh-TW" ? library.traditionalNames : library.names;
+  const departments = locale === "en" ? library.englishDepartments : locale === "zh-TW" ? library.traditionalDepartments : library.departments;
+  const stampTypes = locale === "en" ? library.englishStampTypes : locale === "zh-TW" ? library.traditionalStampTypes : library.stampTypes;
+  const fallbackFonts = locale === "en" ? library.latinFonts : locale === "zh-TW" ? library.traditionalFonts : library.simplifiedFonts;
+  const fontPool = template.fonts || fallbackFonts || library.cjkFonts || library.fonts;
   const name = pick(random, names);
   const approver = pick(random, names.filter(item => item !== name));
   const department = pick(random, departments);
@@ -217,7 +224,7 @@ function buildConfig(random, library, index) {
   return {
     id: `${String(index + 1).padStart(4, "0")}_${template.id}`,
     templateId: template.id,
-    locale: template.locale || "zh",
+    locale,
     docType: template.docType,
     paperSize: "a4",
     paperStyle: template.paperStyle || pick(random, library.paperStyles),

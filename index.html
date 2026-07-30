@@ -651,6 +651,14 @@
 
       <div class="row">
         <div class="field">
+          <label for="language">语言</label>
+          <select id="language">
+            <option value="zh-CN">中文简体</option>
+            <option value="zh-TW">中文繁体</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="docType">文档类型</label>
           <select id="docType">
             <option value="note">课堂笔记</option>
@@ -675,15 +683,7 @@
       <div class="row">
         <div class="field">
           <label for="fontFamily">手写字体</label>
-          <select id="fontFamily">
-            <option value="PinruHand">品如手写体</option>
-            <option value="PinruHandTrad">品如手寫體</option>
-            <option value="YozaiHand">Yozai 混合字重</option>
-            <option value="YozaiLight">Yozai Light</option>
-            <option value="YozaiMedium">Yozai Medium</option>
-            <option value="SophisticaSlant">Sophistica Slant</option>
-            <option value="TrustWisely">Trust Wisely</option>
-          </select>
+          <select id="fontFamily"></select>
         </div>
         <div class="field">
           <label for="paperStyle">纸面样式</label>
@@ -800,9 +800,10 @@
     const previewName = document.querySelector("#previewName");
     const previewBody = document.querySelector("#previewBody");
     const toast = document.querySelector("#toast");
-    let activeLocale = "zh";
+    let activeLocale = "zh-CN";
 
     const controls = {
+      language: document.querySelector("#language"),
       docType: document.querySelector("#docType"),
       paperSize: document.querySelector("#paperSize"),
       fontFamily: document.querySelector("#fontFamily"),
@@ -829,6 +830,29 @@
       SophisticaSlant: { family: "SophisticaSlant", weight: 400, label: "Sophistica Slant" },
       TrustWisely: { family: "TrustWisely", weight: 400, label: "Trust Wisely" }
     };
+
+    const languageFontPools = {
+      "zh-CN": ["PinruHand", "YozaiHand", "YozaiLight", "YozaiMedium"],
+      "zh-TW": ["PinruHandTrad", "YozaiHand", "YozaiLight", "YozaiMedium"],
+      en: ["SophisticaSlant", "TrustWisely", "YozaiHand", "YozaiLight", "YozaiMedium"]
+    };
+
+    function normalizeLocale(locale = "zh-CN") {
+      if (locale === "zh" || locale === "zh-CN" || locale === "zh-Hans" || locale === "cn") return "zh-CN";
+      if (locale === "zh-TW" || locale === "zh-Hant" || locale === "tw" || locale === "繁体") return "zh-TW";
+      if (locale === "en" || locale === "en-US" || locale === "english") return "en";
+      return "zh-CN";
+    }
+
+    function populateFontOptions(preferredFont = controls.fontFamily.value) {
+      const locale = normalizeLocale(controls.language.value || activeLocale);
+      const pool = languageFontPools[locale] || languageFontPools["zh-CN"];
+      const nextFont = pool.includes(preferredFont) ? preferredFont : pool[0];
+      controls.fontFamily.innerHTML = pool
+        .map(key => `<option value="${key}">${escapeHtml(fonts[key].label)}</option>`)
+        .join("");
+      controls.fontFamily.value = nextFont;
+    }
 
     const presets = {
       note: {
@@ -948,7 +972,9 @@
     function inferLocale(text = "") {
       const latin = (text.match(/[A-Za-z]/g) || []).length;
       const cjk = (text.match(/[\u4e00-\u9fff]/g) || []).length;
-      return latin > cjk ? "en" : "zh";
+      const traditional = (text.match(/[臺灣學習書寫體觀察雲葉點門風後辦審簽章專購讀記錄]/g) || []).length;
+      if (latin > cjk) return "en";
+      return traditional > 2 ? "zh-TW" : "zh-CN";
     }
 
     function isEnglishActive() {
@@ -1095,6 +1121,7 @@
     }
 
     function syncPreview() {
+      activeLocale = normalizeLocale(controls.language.value || activeLocale);
       applyPaperSize();
       applyPaperStyle();
       root.style.setProperty("--content-scale", "1");
@@ -1176,7 +1203,8 @@
         controls.fontSize.value = 30;
         controls.lineHeight.value = 170;
       }
-      activeLocale = "zh";
+      activeLocale = normalizeLocale(controls.language.value || activeLocale);
+      populateFontOptions();
       syncPreview();
     }
 
@@ -1207,14 +1235,18 @@
         controls.fontSize.value = 30;
         controls.lineHeight.value = 170;
       }
-      activeLocale = "zh";
+      activeLocale = normalizeLocale(controls.language.value || activeLocale);
+      populateFontOptions();
       syncPreview();
       showToast("已生成更长正文");
     }
 
     function applyExternalConfig(config = {}) {
-      activeLocale = config.locale || inferLocale(`${config.title || ""}\n${config.body || ""}`);
+      activeLocale = normalizeLocale(config.locale || inferLocale(`${config.title || ""}\n${config.body || ""}`));
+      controls.language.value = activeLocale;
+      populateFontOptions(config.fontFamily);
       const values = {
+        language: activeLocale,
         docType: config.docType,
         paperSize: config.paperSize,
         fontFamily: config.fontFamily,
@@ -1693,6 +1725,11 @@
     });
 
     controls.docType.addEventListener("change", event => usePreset(event.target.value));
+    controls.language.addEventListener("change", () => {
+      activeLocale = normalizeLocale(controls.language.value);
+      populateFontOptions();
+      syncPreview();
+    });
 
     document.querySelector("#inkSwatches").addEventListener("click", event => {
       const button = event.target.closest(".swatch");
@@ -1706,7 +1743,7 @@
       const slant = (Math.random() * 3.6 - 1.8).toFixed(1);
       const jitter = (Math.random() * .34 + .06).toFixed(2);
       const size = Math.round(Math.random() * 8 + 26);
-      const fontKeys = Object.keys(fonts);
+      const fontKeys = languageFontPools[normalizeLocale(controls.language.value)] || Object.keys(fonts);
       controls.slant.value = slant;
       controls.fontSize.value = size;
       controls.variation.value = Math.round(Math.random() * 80 + 70);
@@ -1722,6 +1759,8 @@
     previewTitle.addEventListener("input", () => controls.titleInput.value = previewTitle.textContent.trim());
     previewBody.addEventListener("input", () => controls.bodyInput.value = previewBody.innerText);
 
+    controls.language.value = activeLocale = "zh-CN";
+    populateFontOptions();
     controls.bodyInput.value = presets.diary.body;
     const urlConfig = readBatchConfigFromUrl();
     if (urlConfig) {

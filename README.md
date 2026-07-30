@@ -6,10 +6,10 @@ It supports single-document preview/export and batch generation of fixed A4 PNG 
 
 ## Features
 
-- Chinese and English handwritten notes, diaries, essays, letters, exams, and approval documents
+- Simplified Chinese, Traditional Chinese, and English handwritten notes, diaries, essays, letters, exams, and approval documents
 - Printed exam questions with handwritten answers
 - Approval forms with handwritten opinions, signatures, and realistic red stamps
-- Multiple CJK and Latin handwriting fonts and font weights
+- Language-aware font pools: simplified Chinese uses `PinruHand` and `Yozai`, traditional Chinese uses `PinruHandTrad` and `Yozai`, and English uses `SophisticaSlant`, `TrustWisely`, and mixed `Yozai` variants
 - The bundled `Aa...` font files are retained as raw assets, but excluded from the active generation pools because their rendered style is not suitable for handwriting samples
 - Configurable paper tone, paper style, ink color, font size, line height, slant, noise, and handwriting variation
 - Batch synthesis from a JSON layout library
