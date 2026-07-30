@@ -1,6 +1,6 @@
-# DocuSynthLab
+# DocSynthLab
 
-DocuSynthLab is a browser-based synthetic document image generator for handwritten and mixed-layout Chinese document samples.
+DocSynthLab is a browser-based synthetic document image generator for handwritten and mixed-layout Chinese document samples.
 
 It supports single-document preview/export and batch generation of fixed A4 PNG samples.
 
@@ -62,4 +62,3 @@ layouts/layout-library.json
 - Python, only for serving the interactive page manually
 
 No npm install is required for batch generation.
-
